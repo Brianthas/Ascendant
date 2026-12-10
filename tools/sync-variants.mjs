@@ -82,18 +82,27 @@ for (const [theirsPath, oursPath] of pairs) {
     continue;
   }
 
+  // `git show` gives the committed LF text; with core.autocrlf on, the working file is CRLF, and
+  // merge-file then sees every line changed and returns the whole file as one conflict. Merge in
+  // LF and write the result back with the working file's line endings.
+  const oursText = fs.readFileSync(oursFile, "utf8");
+  const crlf = oursText.includes("\r\n");
   const baseTmp = path.join(tmp, "base");
   const theirsTmp = path.join(tmp, "theirs");
+  const oursTmp = path.join(tmp, "ours");
   fs.writeFileSync(baseTmp, baseText ?? "");
   fs.writeFileSync(theirsTmp, theirsText);
+  fs.writeFileSync(oursTmp, oursText.replace(/\r\n/g, "\n"));
   let count = 0;
   try {
-    execFileSync("git", ["merge-file", "-L", "ascendant", "-L", "base", "-L", "dual-class", oursFile, baseTmp, theirsTmp], { stdio: "pipe" });
+    execFileSync("git", ["merge-file", "-L", "ascendant", "-L", "base", "-L", "dual-class", oursTmp, baseTmp, theirsTmp], { stdio: "pipe" });
   } catch (error) {
     // Exit status is the conflict count; anything above 127 is a failure of git itself.
     if (!(error.status > 0 && error.status < 128)) throw error;
     count = error.status;
   }
+  const merged = fs.readFileSync(oursTmp, "utf8");
+  fs.writeFileSync(oursFile, crlf ? merged.replace(/\n/g, "\r\n") : merged);
   conflicts += count;
   notes.push(`${oursPath}: merged${count ? `, ${count} conflict(s)` : ""}`);
 }
