@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.1 - 2026-12-09
 
 - The Skill Proficiencies panel counted a rule that trains a skill even when its predicate was
   false, so an unselected kineticist skill junction read as a granted skill and the budget showed
