@@ -125,8 +125,9 @@ const setKey = (obj, key, value) => {
 
 const langFile = path.join(ROOT, LANG);
 const langText = fs.readFileSync(langFile, "utf8");
+const langCrlf = langText.includes("\r\n");
 const lang = JSON.parse(langText);
-if (JSON.stringify(lang, null, 4) + "\n" !== langText) throw new Error(`${LANG} is not in 4-space JSON form; rewriting it would reformat it`);
+if (JSON.stringify(lang, null, 4) + "\n" !== langText.replace(/\r\n/g, "\n")) throw new Error(`${LANG} is not in 4-space JSON form; rewriting it would reformat it`);
 const langBase = flatten(JSON.parse(show(base, LANG) ?? "{}")[LANG_SCOPE]);
 const langTheirs = flatten(JSON.parse(show(head, LANG) ?? "{}")[LANG_SCOPE]);
 const langOurs = flatten(lang[LANG_SCOPE]);
@@ -146,7 +147,8 @@ for (const key of Object.keys(langBase)) {
   if (!(key in langTheirs) && key in langOurs) notes.push(`${LANG}: ${LANG_SCOPE}.${key} removed upstream, kept here; review`);
 }
 if (langChanged) {
-  fs.writeFileSync(langFile, JSON.stringify(lang, null, 4) + "\n");
+  const out = JSON.stringify(lang, null, 4) + "\n";
+  fs.writeFileSync(langFile, langCrlf ? out.replace(/\n/g, "\r\n") : out);
   notes.push(`${LANG}: ${langChanged} key(s) added or updated`);
 }
 
