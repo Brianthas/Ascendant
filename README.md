@@ -26,7 +26,7 @@ https://github.com/Brianthas/Ascendant/releases/latest/download/module.json
 ```
 
 Then enable **Ascendant: Mythic Rebuilt (PF2e)** in the world's module settings. Foundry v14 and
-PF2e 8.5.0 or later; verified on Foundry 14.369 with PF2e 8.6.1.
+PF2e 8.5.0 or later; verified on Foundry 14.371 with PF2e 8.7.2.
 
 ## What it adds
 

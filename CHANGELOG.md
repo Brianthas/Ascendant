@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2 - 2026-12-25
+
+- Verified on Foundry 14.371 with PF2e 8.7.2. Checked in a live client: all 42 talents, spellcasting,
+  Prepare Spells and the talent buttons. The manifest now names both versions. No module code changed.
+
 ## 1.1.1 - 2026-12-09
 
 - The Skill Proficiencies panel counted a rule that trains a skill even when its predicate was

@@ -2,10 +2,10 @@
     "id": "ascendant",
     "title": "Ascendant: Mythic Rebuilt (PF2e)",
     "description": "A Mythic alternative for Pathfinder Second Edition. Replaces the official Mythic rules with Expertise Tracks, Apex, Paragon, Adept and Party Talents that scale to 20th level, Mythic proficiency, enhanced attribute boosts and an expanded investiture limit. Carries the Dual Class, Ancestry Paragon and Free Archetype variant rules the ruleset is played with.",
-    "version": "1.1.1",
+    "version": "1.1.2",
     "compatibility": {
         "minimum": "14",
-        "verified": "14"
+        "verified": "14.371"
     },
     "authors": [
         {
@@ -109,7 +109,7 @@
                 "type": "system",
                 "compatibility": {
                     "minimum": "8.5.0",
-                    "verified": "8.6.1"
+                    "verified": "8.7.2"
                 }
             }
         ],
